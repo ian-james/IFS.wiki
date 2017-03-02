@@ -13,6 +13,7 @@ This wiki assumes that IFS will be working on a Debian-based server, though it s
  * MySQL (14.14 Distrib 5.7.17)
  * Redis Server (v3.2.1)
  * Java 8
+
 ### Core functionality dependencies
  * Libreoffice (for binary/xml document handling)
 
