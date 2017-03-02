@@ -20,28 +20,37 @@ This wiki assumes that IFS will be working on a Debian-based server, though it s
 ### Tool dependencies
  1. Spell checking
     * pyHunspell
+
       ```
       sudo apt install hunspell  # or equivalent
       sudo -H pip install --upgrade hunspell
       ```
+
  2. Grammar checking
     * Language Tool python wrapper
+
       ```
       sudo -H pip install --upgrade 3to2
       sudo -H pip install --upgrade language-check
       ```
+
  3. Word Cloud
     * Python Natural Language Processing Toolkit
+
       ```
       sudo -H pip install --upgrade nltk
       sudo -H pip install --upgrade numpy
       ```
+
  4. Programming tools
     * valgrind
+
       ```
       sudo apt install valgrind
       ```
+
     * cppCheck
+
       ```
       sudo apt install cppcheck
       ```
