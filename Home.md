@@ -57,4 +57,4 @@ This wiki assumes that IFS will be working on a Debian-based server, though it s
 
 # Hacking
 ## Adding tools
-See the page on [creating and integrating tools](https://github.com/ian-james/IFS/wiki/Creating-and-integrating-tools).
+See the pages on [creating](https://github.com/ian-james/IFS/wiki/Creating-tools) and [integrating](https://github.com/ian-james/IFS/wiki/Integrating-tools) tools.
