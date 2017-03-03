@@ -13,9 +13,11 @@ ALL tools should write to stdout/stderr ( for the time being) should return a JS
 The current IFS system requires that tools set for integration are **command-line-tools **in which** output is formatted in json stdout/sterr**.
 
 All tools must provide feedback in a json object of the form:
-`{`
-  `"feedback": [ multiple feedback objects allowed described below ]`
-`}`
+```javascript
+{
+  "feedback": [ multiple feedback objects allowed described below ]
+}
+```
 
 ## Mandatory Tags for all
  * toolName ( The name of the tool providing feedback )
@@ -24,7 +26,7 @@ All tools must provide feedback in a json object of the form:
 
 ## Writing Tools
 
-The feedback of all writing tools is currently displayed the feedback page, which is a text area with highlighted and markedup text. If you wish your tool to highlight, tag, mark-up additional text you must include the following output in tags in your json
+The feedback of all writing tools is currently displayed the feedback page, which is a text area with highlighted and marked-up text. If you wish your tool to highlight, tag, mark-up additional text you must include the following output in tags in your json
 
 ### Writing Mandatory Tags
  * lineNum ( The line number in the document )
