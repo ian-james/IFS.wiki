@@ -6,7 +6,7 @@ Throughout the IFS project, we will be integrating several tools for assessment 
 
 Currently, any tool integrated into the IFS must be called via the command line. This doesn't limit the IFS to only command line tools but indicates that any tool that requires web access must handle this connection themselves.
 
-ALL tools should write to stdout/stder ( for the time being) should return a JSON formatted response and report any crashes via thrown errors.
+ALL tools should write to stdout/stderr ( for the time being) should return a JSON formatted response and report any crashes via thrown errors.
 
 # Creating your own tools
 
