@@ -6,6 +6,9 @@ Note that the IFS is under active development, and is largely written in NodeJS.
 
 This wiki assumes that IFS will be working on a Debian-based server, though it should work on other GNU/Linux servers.
 
+## System Requirements
+1 GB of RAM recommended?
+
 ## Dependencies
 ### Basic Dependencies
  * npm (4.0.3)
