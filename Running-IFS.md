@@ -1,6 +1,8 @@
 # Configuration
 A few things need to be changed before you can get started with IFS. This document outlines what is required to get the system running once all the dependencies are installed.
 
+If you used the provided installation script, then you can skip to [Running IFS](#running-ifs) unless something went wrong.
+
 ## System changes
 ### Ports
 IFS requires that traffic is allowed through at least the following ports:
@@ -21,7 +23,7 @@ By default IFS runs on `localhost:3000`, but this may not be desirable if you're
 
 The following is a basic example of an Nginx configuration that should get you running on a domain _without_ SSL. See [this guide](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04) to secure your site with LetsEncrypt.
 
-```
+```nginx
 # ifs.example.com
 server  {
     listen 80;
@@ -78,5 +80,5 @@ node ifs/config/createDatabase.js
 # Running IFS
 Once everything is configured, to run IFS simply execute the following:
 ```
-npm test
+npm start
 ```
