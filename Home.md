@@ -2,12 +2,18 @@
 This set of documentation aims to make it easy to get set up and running with the Immediate Feedback System. Here you will also find information on building and integrating tools into IFS.
 
 # Installing IFS
-Note that the IFS is under active development, and is largely written in NodeJS. This section will help you get a basic server installed. See the page on [running IFS](https://github.com/ian-james/IFS/wiki/Running-IFS) for configuration instructions.
+Note that the IFS is under active development, and is mostly written in nodejs. This section will help you get a basic server installed.
 
-This wiki assumes that IFS will be working on a Debian-based server, though it should work on other GNU/Linux servers.
+We will be assuming that IFS will be running on a Debian-based server, though it should work on other GNU/Linux servers.
+
+For a standard installation on a Debian or Ubuntu server, you may use the provided [install script](https://github.com/ian-james/IFS/blob/master/install). Note that this script assumes that it is starting from a blank slate, so please modify it as required to suit your server needs.
+```
+sudo -H ./install
+```
+See the page on [running IFS](https://github.com/ian-james/IFS/wiki/Running-IFS) for configuration instructions.
 
 ## System Requirements
-1 GB of RAM recommended?
+A minimum of 1GB of RAM is recommended to accommodate memory requirements for npm/nodejs. If your system does not meet this requirement, it is possible to run IFS with at least a 1GB swapfile or swap partition. [This guide](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04) should help.
 
 ## Dependencies
 ### Basic Dependencies
@@ -25,7 +31,7 @@ This wiki assumes that IFS will be working on a Debian-based server, though it s
     * pyHunspell
 
       ```
-      sudo apt install hunspell  # or equivalent
+      sudo apt install hunspell libhunspell-dev
       sudo -H pip install --upgrade hunspell
       ```
 
