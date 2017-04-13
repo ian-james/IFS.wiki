@@ -4,20 +4,6 @@ A few things need to be changed before you can get started with IFS. This docume
 If you used the provided installation script, then you can skip to [Running IFS](#running-ifs) unless something went wrong.
 
 ## System changes
-### Ports
-IFS requires that traffic is allowed through at least the following ports:
- 
- * `6379` for Redis
- * `3000` for Node
- * `4000` for Redis Job UI
-
-On Ubuntu-based systems, you can unblock these ports easily by running the following:
-```
-sudo ufw allow 6379
-sudo ufw allow 3000
-sudo ufw allow 4000
-```
-
 ### Web server
 By default IFS runs on `localhost:3000`, but this may not be desirable if you're running an instance seriously.
 
