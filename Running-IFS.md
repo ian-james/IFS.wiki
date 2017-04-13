@@ -5,7 +5,7 @@ If you used the provided installation script, then you can skip to [Running IFS]
 
 ## System changes
 ### Web server
-By default IFS runs on `localhost:3000`, but this may not be desirable if you're running an instance seriously.
+By default IFS runs on `localhost:3000`, but this may not be desirable if you're running an instance seriously. See [Running on a different port](#running-on-a-different-port).
 
 The following is a basic example of an Nginx configuration that should get you running on a domain _without_ SSL. See [this guide](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04) to secure your site with LetsEncrypt.
 
@@ -18,7 +18,7 @@ server  {
     root /path/to/ifs;
     
     location / {
-        proxy_pass https://localhost:3000;
+        proxy_pass https://localhost:3000; # or another port, see below
     }
 }
 
@@ -34,6 +34,14 @@ sudo apt install mysql-server
 And follow the prompts to set up a database user with a strong password. IFS will store the database user's password in plaintext in `ifs/config/databaseConfig.js`, so it is recommended to secure your installation and set up a new (non-root) MySQL user for IFS.
 
 ## IFS Configuration
+### Running on a different port
+By default, IFS runs on port `:3000`. You may wish to change this if other services on your server bind to this port already.
+
+In `ifs/config/index.js`, modify line 17 to fit your needs. It looks like this:
+```javascript
+var port = process.env.PORT || 3000; // change 3000 to a different value if required
+```
+
 ### Database configuration
 Once MySQL is set up, edit `ifs/config/databaseConfig.js` and change lines 5 and 6 to reflect your MySQL user and password. Example config:
 
@@ -42,7 +50,7 @@ module.exports = {
     'connection': {
         'host': 'localhost',
         'user': 'ifs-user',
-        'password': 'strongRandomPassword',
+        'password': 'strongUniquePassword',
         'connectionLimit': 500
     },
     'database' :  'IFS',
@@ -64,7 +72,8 @@ node ifs/config/createDatabase.js
 ```
 
 # Running IFS
-Once everything is configured, to run IFS simply execute the following:
+Once everything is configured, make sure that a `redis-server` background process is running.
+To run IFS simply execute the following:
 ```
 npm start
 ```
