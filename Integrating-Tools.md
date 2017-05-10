@@ -31,7 +31,7 @@ Tools should be added to a new subdirectory in `ifs/tools/`.
             "values": [ "value1", "value2"],            // Array of selectable values, in case of select input type
             "name": "tool-select-name",                 // The unique name the option should be referenced by in the HTML form
             "arg": "--arg1",                            // The command line argument that should be specified if the user enables it in the UI
-            "params": ""                                 // Parameters is build up with all the arguments and values
+            "params": ""                                // Parameters is build up with all the arguments and values
         },
         {                                           // More than one option object may be specified
             "displayName": "Parameter 2",
