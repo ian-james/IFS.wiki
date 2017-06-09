@@ -15,6 +15,8 @@ See the page on [running IFS](https://github.com/ian-james/IFS/wiki/Running-IFS)
 ## System Requirements
 A minimum of 1GB of RAM is recommended to accommodate memory requirements for npm/nodejs. If your system does not meet this requirement, it is possible to run IFS with at least a 1GB swapfile or swap partition. [This guide](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04) should help.
 
+It is also suggested that your system has multiple cores; while this is a given requirement for most modern software, it became apparent in testing that performance was *significantly* impacted on processing files that require a lot of markup.
+
 ## Dependencies
 ### Basic Dependencies
  * npm (4.0.3)
