@@ -19,6 +19,8 @@ These are represented in the RDBMS as the following:
 
 Accounts created using the web interface are given student roles by default, and must be assigned different `roleId`s manually.
 
+A user can be given admin permissions by `INSERT INTO user_role (userId, roleId) VALUES ($UID, 1);`
+
 Running the installation script should create a new user with `userId: 1` and `roleId: 1`. This means that the first user for an installation is automatically registered as an administrator by default.
 
 ## Scripts
