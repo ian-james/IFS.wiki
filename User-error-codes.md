@@ -7,3 +7,4 @@ There are times where an user may provide incorrect input to the IFS. This docum
  * Error (3): Account is already registered
  * Error (4): Database error!
  * Error (5): Database error!
+ * Error (6): Form error; the required information was not properly submitted with the form.
