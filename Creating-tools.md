@@ -19,7 +19,7 @@ All tools must provide feedback in a JSON object such as the one below. _Note th
 ```javascript
 {
   "feedback": [
-    // multiple feedback object allowed below
+    // multiple feedback objects allowed below
     {
       // mandatory fields for ALL tools
       "toolName": "Display name for tool",
