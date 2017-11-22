@@ -8,38 +8,75 @@ Currently, any tool integrated into the IFS must be called via the command line.
 
 ALL tools should write to stdout/stderr ( for the time being) should return a JSON formatted response and report any crashes via thrown errors.
 
-# Creating your own tools
+# Creating Tools
 
-The current IFS system requires that tools set for integration are **command-line-tools **in which** output is formatted in json stdout/sterr**.
+The current IFS system requires that tools set for integration are **command-line-tools** in which **output is formatted in json stdout/sterr**. The easiest way to make such a tool is to write a simple Python script. Several examples exist in the `tools/` directory of the project root.
 
-All tools must provide feedback in a json object of the form:
+## Document Mark-up Tools
+
+All tools must provide feedback in a JSON object such as the one below. _Note that comments are illustrative, and are not actually allowed_.
+
 ```javascript
 {
-  "feedback": [ multiple feedback objects allowed described below ]
+  "feedback": [
+    // multiple feedback object allowed below
+    {
+      // mandatory fields for ALL tools
+      "toolName": "Display name for tool",
+      "type": "Type of feedback being provided, such as 'spelling', etc.",
+      "filename": "The name of the file the feedback applies to",
+      "lineNum": 7,   // the line number in the document that the feedback applies to
+
+      // optional fields for ALL tools
+      "charPos": 37, // the character position of the target relative to the beginning of the document
+      "linePos": 0,  // the character position of the target relative to the beginning of the line
+      "feedback": "Some sort of description of why the target was highlighted",
+      "severity": "Severity of the error; this is more useful for programming-type tools",
+      "category": "If the error can be categorized, name the category in this field",
+
+      // mandatory fields applicable to writing tools
+      "wordNum": 42,  // the word number in the document
+      "target": "word or set of words of interest; i.e. substring to be highlighted",
+      "suggestions": [
+        // array of suggested replacement strings for the target
+      ]
+      
+    }
+  ]
 }
 ```
 
-## Mandatory Tags for all
- * toolName ( The name of the tool providing feedback )
- * type ( The type of feedback being provided, ex. Spelling)
- * filename ( The filename the feedback applies to )
+Empty feedback object arrays are permissible in the event that a tool does not actually provide any mark-up to a file.
 
-## Writing Tools
+### Writing Tools
 
-The feedback of all writing tools is currently displayed the feedback page, which is a text area with highlighted and marked-up text. If you wish your tool to highlight, tag, mark-up additional text you must include the following output in tags in your json
-
-### Writing Mandatory Tags
- * lineNum ( The line number in the document )
- * wordNum ( The word number on the specific line )
- * target  ( word or set of words to search for )
- * suggestions ( an array of possible suggestions for the feedback item )
-
-### Writing Optional Tags
- * charPos  ( The global character position from the start of the file.)
- * linePos  ( The relative character position from the start of the line. )
- * feedback ( Description of the feedback issues )
+The feedback objects for writing tools are the most comprehensive, as target substrings must be provided to mark-up the document correctly and display relevant feedback.
  
-## Programming Tools ( Under Construction )
-## Visual Tools ( In Progress )
+### Programming Tools
+
+The feedback objects for programming tools are quite similar to that of writing tools. Programming tools should **not** provide a target substring however, as it is expected that the entire line will be highlighted where there is an error.
+
+### Visual Tools ( In Progress )
 
 Visual tools can contain their own individual tags relative to the display, so long as the type-tag is specified as visual.
+
+### Statistical Tools ( In Progress )
+
+Tools which do not mark-up the document, are permissible by providing an empty feedback array as well as a `feedbackStats` array of objects. These statistics are presented to the user in a table, and the associated JSON must be formatted as follows:
+
+```javascript
+{
+  "feedback": [],
+  "feedbackStats": [
+    "type": "stat",
+    "toolName": "Display name for tool",
+    "level": "Some indication of how easy it is to understand this statistic",
+    "category": "If the statistic can be categorized, name the category",
+    "filename": "The name of the file the feedback applies to",
+    "statName": "The display name of the statistic",
+    "statValue": 42.73 // some numeric statistic value
+  ]
+}
+```
+
+Tools may output `feedback` and `feedbackStats` arrays.
