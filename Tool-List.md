@@ -9,6 +9,7 @@ Currently, many useful tools are integrated into the IFS system and more are in 
  * Valgrind
  * clang
  * gcc
+ * pycodestyle
 
 ### Natural Language Processing
  * Hunspell
